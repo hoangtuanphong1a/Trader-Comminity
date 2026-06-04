@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /*
+   * Theme tokens as RGB channels so Tailwind's rgb(var(--x) / <alpha-value>) keeps every
+   * /opacity modifier working. :root = dark (brand default); :root.light overrides for light.
+   * The no-FOUC script in index.html sets the html class before first paint.
+   */
+  :root {
+    color-scheme: dark;
+
+    --ink-950: 5 5 4;
+    --ink-900: 10 10 9;
+    --ink-850: 15 15 13;
+    --ink-800: 22 21 15;
+    --ink-700: 33 31 22;
+    --ink-600: 51 47 32;
+
+    --cream: 244 239 227;
+    --sand: 185 176 154;
+    --ash: 138 132 117;
+
+    --gold-50: 251 246 233;
+    --gold-100: 246 236 207;
+    --gold-200: 239 217 163;
+    --gold-300: 232 205 140;
+    --gold-400: 225 195 124;
+    --gold-500: 211 180 109;
+    --gold-600: 184 146 63;
+    --gold-700: 138 109 44;
+    --gold-800: 92 72 29;
+
+    --kicker: 211 180 109;
+    --selection-bg: 225 195 124;
+    --selection-fg: 5 5 4;
+    --scrollbar-track: 10 10 9;
+
+    --shadow-lift: 0 30px 80px -40px rgba(0, 0, 0, 0.9);
+  }
+
+  :root.light {
+    color-scheme: light;
+
+    --ink-950: 243 239 231;
+    --ink-900: 250 247 239;
+    --ink-850: 252 250 245;
+    --ink-800: 255 254 250;
+    --ink-700: 222 214 198;
+    --ink-600: 201 191 171;
+
+    --cream: 38 33 24;
+    --sand: 92 83 66;
+    --ash: 112 102 82;
+
+    --gold-50: 110 87 35;
+    --gold-100: 116 91 36;
+    --gold-200: 122 96 38;
+    --gold-300: 126 99 39;
+    --gold-400: 176 146 63;
+    --gold-500: 197 165 80;
+    --gold-600: 178 141 60;
+    --gold-700: 138 109 44;
+    --gold-800: 92 72 29;
+
+    --kicker: 126 99 39;
+    --selection-bg: 225 195 124;
+    --selection-fg: 26 18 7;
+    --scrollbar-track: 234 228 214;
+
+    --shadow-lift: 0 24px 60px -34px rgba(60, 50, 35, 0.32);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Manrope", "Segoe UI", system-ui, sans-serif;
+    background-color: rgb(var(--ink-950));
+    color: rgb(var(--cream));
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  ::selection {
+    background: rgb(var(--selection-bg));
+    color: rgb(var(--selection-fg));
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--scrollbar-track));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#8a6d2c, #b8923f);
+    border-radius: 999px;
+    border: 2px solid rgb(var(--scrollbar-track));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(#b8923f, #e1c37c);
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  }
+
+  /* Eyebrow / kicker label */
+  .kicker {
+    font-family: "JetBrains Mono", monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-size: 0.7rem;
+    color: rgb(var(--kicker));
+  }
+
+  /* Primary gold pill button */
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill px-7 py-3.5
+      font-semibold text-cocoa transition-all duration-300;
+    background-image: linear-gradient(135deg, #f6eccf 0%, #e1c37c 45%, #b8923f 100%);
+    box-shadow: 0 14px 40px -14px rgba(225, 195, 124, 0.55);
+  }
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 60px -16px rgba(225, 195, 124, 0.7);
+  }
+  .btn-gold:active {
+    transform: translateY(0);
+  }
+
+  /* Secondary outline pill */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill px-7 py-3.5
+      font-semibold text-cream transition-all duration-300;
+    border: 1px solid rgba(225, 195, 124, 0.35);
+  }
+  .btn-outline:hover {
+    border-color: rgba(225, 195, 124, 0.9);
+    background: rgba(225, 195, 124, 0.06);
+  }
+
+  /* Editorial outlined display type — transparent fill, champagne stroke */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.4px rgba(225, 195, 124, 0.8);
+  }
+  @media (min-width: 1024px) {
+    .text-outline {
+      -webkit-text-stroke-width: 2px;
+    }
+  }
+}
+
+@layer utilities {
+  /* Champagne gradient text */
+  .text-gold-gradient {
+    background-image: linear-gradient(135deg, #f6eccf 0%, #e1c37c 45%, #b8923f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hairline gold divider */
+  .hairline {
+    border-color: rgba(225, 195, 124, 0.16);
+  }
+
+  /* Subtle film-grain overlay (place on a full-bleed absolute/fixed layer) */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Hide scrollbar on horizontal rails while keeping scroll */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Scroll-reveal: hidden until .is-visible is toggled by the Reveal observer */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  .reveal.is-visible {
+    animation: reveal-fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+  }
+}
+
+/* Self-contained keyframes for the Reveal component. Defined as raw CSS (not a
+   Tailwind keyframe) so it is never purged — the admin app has no element using
+   the `animate-fade-up` utility, which would otherwise drop the @keyframes and
+   leave every <Reveal> stuck at opacity:0 (blank Dashboard / Account pages). */
+@keyframes reveal-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom <Select> dropdown panel open animation. Raw CSS so it survives purge. */
+@keyframes dd-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.dd-panel {
+  transform-origin: top;
+  animation: dd-in 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dd-panel {
+    animation: none;
+  }
+}

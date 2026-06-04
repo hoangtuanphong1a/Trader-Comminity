@@ -1,0 +1,50 @@
+# ===== Dependencies =====
+node_modules/
+
+# ===== Secrets & môi trường (KHÔNG BAO GIỜ commit) =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ===== Build / output =====
+dist/
+build/
+*.tsbuildinfo
+.astro/
+
+# ===== Runtime uploads (nội dung người dùng — rất nặng) =====
+backend/uploads/
+uploads/
+
+# ===== Thư mục kế hoạch cũ (chỉ giữ local, không công khai) =====
+# Neo "/docs/" ở gốc để KHÔNG khóa nhầm "documentation/docs/"
+/docs/
+
+# ===== Claude / dev tooling (chứa git repo lồng nhau) =====
+.claude/
+
+# ===== Logs =====
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+
+# ===== Test / coverage =====
+coverage/
+.nyc_output/
+
+# ===== OS / editor =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+
+# ===== Misc =====
+*.local
+.cache/
+tmp/

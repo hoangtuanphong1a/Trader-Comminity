@@ -1,0 +1,13 @@
+{
+  "name": "trader-community-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tài liệu hệ thống Trader Community (Docsify — đọc trực tiếp Markdown trong docs/)",
+  "scripts": {
+    "dev": "docsify serve . --open --port 3000",
+    "start": "docsify serve . --port 3000"
+  },
+  "devDependencies": {
+    "docsify-cli": "^4.4.4"
+  }
+}

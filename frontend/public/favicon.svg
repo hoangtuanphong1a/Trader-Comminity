@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="tcFav" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6eccf"/>
+      <stop offset="0.45" stop-color="#e1c37c"/>
+      <stop offset="1" stop-color="#b8923f"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#tcFav)"/>
+  <g stroke="#0a0a09" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M5 22 L12 15 L16.5 18.5 L27 8"/>
+    <path d="M20.5 8 H27 V14.5"/>
+  </g>
+</svg>
