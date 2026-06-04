@@ -1,6 +1,6 @@
 ## Multi-stage build for backend (Node.js + Prisma)
 # Stage 1: install ALL deps (incl. dev) and build
-FROM node:20-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 
 # Install dependencies first for better layer cache
@@ -17,7 +17,7 @@ RUN npm run build
 
 
 # Stage 2: production runtime — slim image, prod deps only
-FROM node:20-alpine AS runner
+FROM node:26-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
